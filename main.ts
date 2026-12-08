@@ -13,4 +13,5 @@ if (!Array.isArray(parsed.bounties) || parsed.bounties.length === 0) {
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "BOUNTY.json"), manifest);
+for (const url of parsed.bounties) console.log(`entrant source: ${url}`);
 console.log(`named ${parsed.bounties.length} bounties for the entrants count`);
